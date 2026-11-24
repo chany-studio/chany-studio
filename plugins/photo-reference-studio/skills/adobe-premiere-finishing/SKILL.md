@@ -9,6 +9,8 @@ Follow the shared [beginner experience contract](../chany-studio/references/begi
 
 Keep the editorial timeline authoritative. Read the current script/cut, selected sources, delivery requirements, and existing project. Save a new project/sequence revision; preserve the accepted master. Identify the active sequence, exact frame rate, picture/audio versions, and which application owns subtitles before editing. A research update does not authorize changing a locked cut.
 
+For short-form drama and dialogue-led pieces, read the [finishing standard](../ai-drama-production/references/finishing-standard.md) for the pass order (assembly, story, performance, rhythm, picture lock, sound, color, text, export), starting values for layer levels and loudness, shot-matching order, and the exported-file acceptance table. Its numbers are starting values; a delivery specification or an approved project look overrides them.
+
 ## Editorial setup
 
 For trims, shot timing, AE turnover and XML proof, read [editing-and-handoff.md](references/editing-and-handoff.md). For relinking, proxies, variable frame rate, performance or source interpretation, read [media-and-conform.md](references/media-and-conform.md). Templates organize work; they do not determine the job's rate, color or audio layout.

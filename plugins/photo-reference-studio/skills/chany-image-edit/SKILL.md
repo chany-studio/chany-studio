@@ -19,6 +19,8 @@ Translate everyday look words into professional photo and film direction, and of
 
 Read [references/revision-routing.md](references/revision-routing.md) to classify the change, choose its authority source, assemble the edit prompt, and validate the result.
 
+Read the [edit precision standard](references/edit-precision-standard.md) before running an edit. Write the edit ticket (accepted asset, one edit type, target region by geometry, the single change, preserve list, authority, method, proof), follow the integration rule for that edit type, and accept the result only through its comparison checks. It adds precision and never widens the edit's scope.
+
 Read the surgical-edit section of the shared [creative-direction system](../chany-studio/references/creative-direction-system.md). State the exact target, one requested change, and the repeated preserve list on every correction; never use a broad style refresh to disguise a local edit.
 
 Before a generative still-image edit, read and follow the shared [image model default](../chany-studio/references/image-generation-runtime.md). Use GPT Image 2.6 (`gpt_image_2_6`) unless a scoped override meets that contract. Execute and resume generated edits through `chany-media-production-loop`, which owns the stable job record, paid preflight, inline inspection, and bounded correction; keep this skill as the edit owner.

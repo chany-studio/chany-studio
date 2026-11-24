@@ -25,7 +25,13 @@ Inspect local edit targets with the available image viewer first. Use local refe
 
 Return and preserve the actual tool output. Record a model identifier only if exposed. Requested resolution, reference fidelity and layer separation are intentions until measured or inspected. Do not claim an editable PSD or registered rig from a single generated PNG.
 
+## Brief depth before generation
+
+For photoreal people, scene plates, keyframes and commercial stills with people, read the [photoreal image standard](references/photoreal-image-standard.md) first. An image is not designed until its 17 brief fields are filled or marked none: use, canvas, subject state, wardrobe, hair, environment, set dressing, camera, depth of field, composition, key light, fill and contrast, separation, color, texture, reference roles, locks and proof. Write the prompt in the standard's nine fixed blocks and judge the result with its acceptance checks. Its numbers are professional starting values; an approved project look, confirmed character references and the live tool's capabilities outrank them, but a value is never left blank. This depth governs the brief and prompt only. It is not approval to spend and does not replace inspection of the actual output.
+
 ## Read only the needed craft guide
+
+- [Photoreal image standard](references/photoreal-image-standard.md): required brief fields, face lighting patterns, lens looks, composition, surface realism, character master sets, scene plates, prompt architecture with worked examples, acceptance checks and defect-to-revision mapping.
 
 - [Art direction and continuity](references/art-direction-and-continuity.md): look development, materials, composition, light, connected scene views and reference roles.
 - [Character performance](references/character-performance.md): identity, expressions, poses, mouth art and usable performance coverage.

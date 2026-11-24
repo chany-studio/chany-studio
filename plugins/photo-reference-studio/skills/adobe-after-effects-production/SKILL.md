@@ -13,6 +13,8 @@ Create a designed, editable shot and verify its render. Start from the current s
 
 Read [motion-craft.md](references/motion-craft.md). Establish the key readable frame before animation, then define entry, reading hold, and exit against the edit/voice. Use a small coherent set of motion behaviors. Apply native text and shape layers where they preserve editability and exact content. A supplied official map/logo is authoritative; don't redraw or distort it merely to fit a motion effect.
 
+For advertising typography, benefit graphics, logo reveals and CTA cards, also apply the [motion craft standard](../chany-motion-design/references/motion-craft-standard.md): per-cue fields, entry, hold and exit timing, reading-hold calculation, one easing family, type sizes and the acceptance table. Its numbers are starting values at 30 fps; convert for the comp's frame rate.
+
 Use stable names and logical precomps. Separate source plates, mattes, graphics, type, and controls. Link repeated components to bounded controls instead of copying dozens of independent keyframes. For original third-party rigs, inspect creator terms and compatibility before reuse; a source downloaded for learning is not a production asset by default.
 
 ## Performance, paper and depth

@@ -2,7 +2,7 @@
 name: ai-drama-production
 description: Develop and produce narrative AI films, episodic short dramas and branded fiction. Use for scripts, scenes, dialogue and storyboards (드라마 대본·콘티), including text-only planning, as well as continuity, shot production, editing and quality review.
 metadata:
-  version: "2.0.1"
+  version: "2.1.0"
 ---
 
 # AI 드라마 제작
@@ -23,9 +23,12 @@ Apply [reference roles and continuity](../chany-studio/references/reference-role
 |---|---|---|
 | 기획·시리즈·시놉시스·대본 | [story-development.md](references/story-development.md) | 브리프, 바이블, 회차 개요, 대본 중 요청 범위 |
 | 연속 숏드라마·회차별 제작 패키지 | [short-drama-workflow.md](references/short-drama-workflow.md) | 타깃 공감 근거, 회차 인과, 반응 컷, 생성·편집 순서 |
+| 세로 숏드라마의 회차·대사·구도·리듬 설계 | [short-drama-craft.md](references/short-drama-craft.md) | 시간대별 회차 설계, 훅·끝 갈고리 유형, 대사 분량, 세로 구도, 컷 리듬, 소리·자막 |
+| 콘티·숏리스트의 컷 단위 설계 | [shot-design-standard.md](references/shot-design-standard.md) | 컷마다 17개 항목(크기·카메라·렌즈·구도·빛·행동·연기·연속성·통과 기준) |
+| 기준 이미지·영상 프롬프트 작성과 수정 | [generation-prompt-standard.md](references/generation-prompt-standard.md) | 블록 구성 프롬프트, 결함별 수정 블록, 제출 전 점검 |
 | 콘티·연출·프리프로덕션 | [performance-continuity.md](references/performance-continuity.md) | 공간도, 컷 구성, 행동·시선·소품 상태 |
 | 이미지·영상 생성·수정 | [generation-repair.md](references/generation-repair.md) | 기능 확인, 키프레임, 프롬프트, 시도·비용 기록 |
-| 편집·음향·최종본 | [postproduction.md](references/postproduction.md) | 전역 타임라인, 프로젝트, 믹스·자막·출력본 |
+| 편집·음향·최종본 | [postproduction.md](references/postproduction.md), [finishing-standard.md](references/finishing-standard.md) | 전역 타임라인, 패스별 편집, 층별 음량, 색 맞추기, 자막, 출력 검수 |
 | 검수·납품 판정 | [quality-gates.md](references/quality-gates.md) | 관찰 근거, 결함과 수정 우선순위, 통과/보류 |
 | 구조화 제작표·자동 검사 | [manifest-format.md](references/manifest-format.md) | JSON 제작표와 검사 결과 |
 | 프로젝트 적용 | [project-adaptation.md](references/project-adaptation.md) | 현재 프로젝트의 승인 자료와 대조한 적용안 |
@@ -35,6 +38,16 @@ Apply [reference roles and continuity](../chany-studio/references/reference-role
 | 동선·카메라·물체 접촉·춤의 반복 오류 | [blocking-motion.md](references/blocking-motion.md) | 공간 스케치 또는 프리비즈와 동작 연결 |
 | 공식 튜토리얼의 근거 확인 | [higgsfield-source-ledger.md](references/higgsfield-source-ledger.md) | 출처별 채택·수정·제외 및 검토 한계 |
 
+## 설계의 깊이 — 생성 전에 채워야 하는 것
+
+결과물의 수준은 생성 전에 얼마나 구체적으로 정했는지에서 갈린다. 아래 세 가지가 채워지기 전에는 해당 단계를 "설계됨"이라고 하지 않는다.
+
+1. **회차:** [세로 숏드라마 현장 기준](references/short-drama-craft.md)의 회차표 필수 항목과 설계 검수 8항목. 세로 숏드라마가 아니면 해당하는 항목만 쓴다.
+2. **컷:** [컷 설계 기준](references/shot-design-standard.md)의 17개 항목. 카메라 높이·각도·렌즈 느낌·구도·주광 방향·시작과 끝 상태·통과 기준이 비어 있는 컷은 콘티가 아니라 메모다.
+3. **프롬프트:** [생성 프롬프트 기준](references/generation-prompt-standard.md)의 블록 구성과 제출 전 점검. 기준 이미지 프롬프트는 9개 블록, 영상 프롬프트는 11개 블록을 순서대로 쓴다.
+
+요청이 기획·대본까지라면 1번만, 콘티까지라면 2번까지 적용한다. 사용자가 간단한 초안만 원하면 그 범위로 줄이되, 줄인 항목을 결과에 밝힌다. 이 기준은 설계 문서의 완성도를 다룬다. 유료 생성의 승인이나 완성 영상의 합격을 대신하지 않는다.
+
 ## 제작 순서와 통과 기준
 
 1. **이야기:** 욕구, 방해, 선택, 결과의 인과를 검토한다. 브랜드 혜택은 인물의 행동과 상황 변화로 드러낸다.
@@ -42,7 +55,7 @@ Apply [reference roles and continuity](../chany-studio/references/reference-role
 3. **연속성:** 인물·의상, 공간도·카메라 축, 소품 상태, 빛 방향, 목소리를 고정한다. 기준 자산은 파일과 버전으로 연결한다.
 4. **대표 장면 시험:** 핵심이면서 어려운 짧은 장면에서 두 인물의 시선·대사·반응·소품 접촉·편집 연결을 확인한다. 합격한 조건으로 확장한다.
 5. **컷 제작:** 기준 이미지부터 확인한다. 컷마다 이야기 기능, 시작·끝 상태, 행동, 카메라, 소리, 연속성과 사용 구간을 적는다. 실제 지원 기능에 맞춰 생성한다.
-6. **편집·음향:** 하나의 프레임 기준 타임라인에 배치한다. 반응·시선·소리의 연결을 보며 편집하고 대사·환경음·효과·음악을 분리 보관한다.
+6. **편집·음향:** 하나의 프레임 기준 타임라인에 배치한다. [마감 기준](references/finishing-standard.md)의 패스 순서(조립→이야기→연기·반응→리듬→그림 잠금→소리→색→글자→출력)로 진행한다. 반응·시선·소리의 연결을 보며 편집하고 대사·환경음·효과·음악을 분리 보관한다.
 7. **검수·인계:** 최종 출력 파일을 처음부터 끝까지 정상 속도로 재생하고 결함 구간을 다시 확인한다. 재생·청취 도구가 없으면 미수행으로 남긴다. 대본과 사실, 자산과 출력본, 프로젝트의 재개 가능 상태를 대조한다.
 
 이 기준은 단계마다 사용자에게 승인을 묻는 절차가 아니다. 기존 권한 안에서 검사·수정한다. 비용 상한·미확정 주장·필수 자료 부재가 막는 단계만 멈춘다.
@@ -51,7 +64,7 @@ Apply [reference roles and continuity](../chany-studio/references/reference-role
 
 ## 실행 원칙
 
-- 길이·FPS·렌즈·화면비·음량을 고정 숫자로 강제하지 않는다. 작품 목적, 소스와 납품 규격을 확인한다. 단일 행동·짧은 컷은 출발점이며 긴 연기나 다인 대화의 금지가 아니다.
+- 길이·FPS·렌즈·화면비·음량의 수치는 강제 규격이 아니라 전문 출발값이다. 작품 목적, 소스, 납품 규격, 프로젝트의 확정 기준이 우선한다. 다만 수치를 비워 두지 않는다. 컷과 회차마다 값을 정하고, 기준 문서의 출발값에서 벗어나면 이유를 한 줄 적는다. 단일 행동·짧은 컷은 출발점이며 긴 연기나 다인 대화의 금지가 아니다.
 - 생성은 현재 호스트 지침과 사용자의 도구 선택을 따른다. 서비스별 공식 도구와 관련 스킬을 확인한다. 모델명·가격·API 인자·기능을 기억만으로 단정하지 않는다.
 - 설치된 `cinematic-director`는 필요한 연출·블로킹·수정 자료만 읽어 보조로 쓴다. 그 안의 고정 길이·FPS·재시도 횟수보다 프로젝트의 검증된 설정을 우선한다. 모든 자료를 한꺼번에 읽지 않는다.
 - Adobe 마감 요청에는 설치된 `adobe-video-pipeline`을 연결한다. 없으면 사용 가능한 편집 도구를 쓰고 실행하지 않은 편집기 작업을 했다고 하지 않는다.

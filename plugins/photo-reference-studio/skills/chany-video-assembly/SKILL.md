@@ -13,6 +13,8 @@ Every user-facing turn follows the shared [beginner experience contract](../chan
 
 Read [references/assembly-contract.md](references/assembly-contract.md) for the manifest, normalization, variant, verification, and performance-record contracts.
 
+When verifying a narrative or dialogue-led cut, use the [finishing standard](../ai-drama-production/references/finishing-standard.md) as the checklist for dialogue edges, layer levels, measured loudness, shot-to-shot skin tone, subtitles and the exported-file review. It is a verification aid here: report departures to the owning skill rather than re-cutting, re-mixing or re-grading beyond the approved plan, and keep delivery numbers from the approved authority.
+
 Read the applicable typography, motion, safe-area, and channel-adaptation rules from the shared [creative-direction system](../chany-studio/references/creative-direction-system.md) and [current creative signals](../chany-studio/references/current-creative-signals.md). These may constrain implementation but may not authorize a new concept, edit rhythm, hook, or copy.
 
 When a platform or placement is named, read and apply the shared [platform publication adapter](../chany-studio/references/platform-publication-adapter.md) to resolve current delivery requirements. Route the exact final render to `chany-publication-review` whenever claims, offers, rights, disclosures, industry rules, or platform release gates apply. Assembly itself never uploads, publishes, activates, or spends.

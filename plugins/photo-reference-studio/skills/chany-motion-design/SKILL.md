@@ -13,6 +13,8 @@ Translate everyday look words into professional photo and film direction, and of
 
 Read the shared [Higgsfield motion adapter](../chany-studio/references/higgsfield-motion-adapter.md) before choosing an execution route. Use its observed capability gate in Claude and ChatGPT Work/Codex alike; an advertised integration is not an available connection.
 
+Read the [motion craft standard](references/motion-craft-standard.md) before writing the motion packet. Every cue carries its required fields: message job, exact copy, entry, hold and exit frames, entry and exit behavior with easing, position and size, layer order, audio relation and pass criterion. Calculate each reading hold, keep one easing family, and judge the render with the standard's acceptance table. Its numbers are starting values that an approved brand motion system or delivery specification overrides; a value is never left blank. The standard governs the design, not permission to render or spend.
+
 ## Design and execution
 
 1. Reuse the approved brief, exact copy version, product/brand source assets and requested placement. Confirm only missing duration, aspect ratio and editable-source requirements. Never invent prices, benefits or urgency.

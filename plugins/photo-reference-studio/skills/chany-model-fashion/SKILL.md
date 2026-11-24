@@ -13,6 +13,8 @@ Translate everyday look words into professional photo and film direction, and of
 
 Read [references/model-fashion-production.md](references/model-fashion-production.md) for authority roles, locks, prompts, and QA.
 
+For face lighting, lens look, skin and fabric realism, and the acceptance checks for a believable person, also apply the [photoreal image standard](../image-asset-production/references/photoreal-image-standard.md). Authority roles and locks in this skill's own reference stay first.
+
 Read the shared [creative-direction system](../chany-studio/references/creative-direction-system.md) and [current creative signals](../chany-studio/references/current-creative-signals.md). Apply trend signals only after identity, age, consent, garment, accessory, fit, and body-integrity locks; never make a person look current by changing who they are or what they are wearing.
 
 Before generating or generatively editing a still image, read and follow the shared [image model default](../chany-studio/references/image-generation-runtime.md). Use GPT Image 2.6 (`gpt_image_2_6`) unless a scoped override meets that contract. Execute and resume generated fashion stills through `chany-media-production-loop`, which owns the stable job record, paid preflight, inline inspection, and bounded correction; keep this skill as the identity and wardrobe owner.

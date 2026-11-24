@@ -25,3 +25,5 @@ Follow the shared [beginner experience contract](../chany-studio/references/begi
 6. Deliver only reviewed clips, numbered in stable order with source time range and suggested use. Route exact final versions with claims, offers, rights, or platform release requirements through `chany-publication-review`.
 
 Read [references/recut-acceptance.md](references/recut-acceptance.md) for the clip review table.
+
+Read the [recut craft standard](references/recut-craft-standard.md) for how to choose, trim, reframe and caption a clip: the four selection tests, in and out points, the first two seconds, vertical framing by situation, the 3–5 second visual refresh, one-line captions and the acceptance table. Apply it to every candidate before delivery. It never licenses a splice that changes the speaker's meaning.
