@@ -1,13 +1,13 @@
 ---
 name: chany-studio
-description: "챠니 스튜디오 시작하기, 챠니스튜디오 호출, 어떤 콘텐츠를 만들지 아직 정하지 않은 시작 요청에서 사진·영상 인터뷰를 연다. 제품사진만 첨부하면 무료 Behance 참고사진 선택으로 시작한다. 광고 사진·영상과 고른 구도에 내 제품 넣기를 지원한다. Work-first guided photo/video intake, exact selected reference plus product inputs, installation and Apify connection help. Route video and multi-asset work to their owners; for drama scripts/storyboards read ai-drama-production first."
+description: "새 ChatGPT Work 대화에서 @로 Chany’s Studio를 호출한다. 호출에 제품사진을 같이 올리면 무료 Behance 참고사진으로 바로 시작하고, 사진이나 작업 지정 없이 호출하면 사진·영상 인터뷰를 연다. 광고 사진·영상과 고른 구도에 내 제품 넣기를 지원한다. Work-first guided photo/video intake, exact selected reference plus product inputs, installation and Apify connection help. Route video and multi-asset work to their owners; for drama scripts/storyboards read ai-drama-production first."
 ---
 
 # Chany's Studio
 
-When the user only invokes Chany, sends “챠니 스튜디오 시작하기” or requests a guided start without naming the content, apply the [first question](references/work-first-interview.md#first-question-when-the-user-starts-chany) and wait for the user's choice. A recognizable product photo alone keeps the quick-start route below; explicit deliverables, existing work in this conversation and help requests route directly.
+For a new ChatGPT Work conversation, teach users to type `@` and select **Chany’s Studio**. On the first message with a clear product photo and no conflicting intent, use the photo quick start below, even when it also contains the starter text “챠니 스튜디오 시작하기”. For a bare invocation or guided start with no resolved content and no product image, ask the [first question](references/work-first-interview.md#first-question-when-the-user-starts-chany) and wait. Explicit deliverables, existing work in this conversation and help requests route directly. A reply with a current Behance candidate number continues the active flow without another invocation.
 
-For an attached product photo, including image-only Chany intake, read [two-image fidelity](references/photo-match-fidelity.md). Keep original product + selected reference in the actual image call, measure composition/light, transcribe legible label text, and inspect/correct within the existing bound. Behance is the automatic default; read [Behance search and display](references/behance-reference-search.md); do not replace a blocked index with retailer images or paid searches.
+For the called Chany photo quick start, go directly to [Work photo selection and generation](references/photo-reference-execution.md#work-photo-interview-number-to-preview). Do not ask the photo/video question, repeat the brief, or request another attachment. Behance is the default; follow [Behance search and display](references/behance-reference-search.md). Follow [two-image fidelity](references/photo-match-fidelity.md) before calling the generator or accepting its output.
 
 For a product photo → find a reference → “1번으로 만들어줘” request, read [photo reference execution](references/photo-reference-execution.md) before searching or generating. That short contract owns source choice, the exact selected reference input and separate identity/composition checks; keep it active through a native image-tool handoff.
 

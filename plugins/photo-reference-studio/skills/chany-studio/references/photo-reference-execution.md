@@ -13,6 +13,16 @@ Read [Behance discovery](behance-reference-search.md) for search, image display 
 
 ## Freeze the selected reference, not the input photo's pose
 
+### Work photo interview: number to preview
+
+For the Chany photo interview or image-only quick start with a clear product photo, offer a single native ChatGPT image preview if the current host can use both actual inputs within the existing ChatGPT entitlement. Before requesting the choice, say “번호를 보내면 제품 원본과 고른 참고사진으로 시안 한 장을 만들어요.” Show source, the actual image, and observed framing/light for each choice. A research-only request ends at research. Honor explicit requests for a plan first.
+
+A browser-rendered thumbnail is not a ready tool input. Resolve the original attachment and check which image input types the current native generator accepts before numbering candidates. Reuse an actual compatible media handle if available. In Work with task-file access, use the bundled `scripts/fetch_behance_image.py` (Python, Pillow and curl), passing the exact observed CDN URL and a private task directory. Use this first for bytes when available; the Work urllib route timed out for the same public image. The script uses the host's normal network policy and returns the path and SHA-256 of the decoded original bytes. Use the host's image viewer to inspect the file. Keep each ready image's URL, checksum or handle and observed crop/light with its number in this conversation. Prefer a stable task artifact the generator can open; a file in another tool's isolated filesystem is not ready. Use at most one supported alternate file retrieval route for a failed asset and try unused Behance candidates before presenting the board.
+
+Number only inspected candidates whose real files or handles the generator can read. Render these as individual inline images, with number and source next to each, using the host's supported display mechanism. Do not make a numbered production board out of link cards, blocked image placeholders or assets the generator cannot use. If nothing qualifies, report the exact failure in one sentence without asking the user to download or attach anything. Never bypass access restrictions or use a chat screenshot as the reference.
+
+A valid number in that current board starts the preview offered above. Resolve the stored choice, recheck the two files or handles, and reuse the saved reference without repeating search. If its temporary file expired, fetch the same observed URL once and check the same checksum before proceeding. Record geometry, light and readable label lines internally, then call the native image tool in the same turn. Do not add a plan-only response, settings interview or another acknowledgement. If either asset cannot reach the tool, explain the concrete blocker without asking for another attachment. A number does not authorize a paid provider job, a new charge or a third-party upload. Use the existing one confirmation for any such operation without switching providers silently.
+
 After the user chooses a number, resolve that exact displayed candidate and its original image. Keep its source URL and immutable selection number. Inspect the **product**, **selected reference**, and later **output** separately.
 
 Write an internal comparison before generation:

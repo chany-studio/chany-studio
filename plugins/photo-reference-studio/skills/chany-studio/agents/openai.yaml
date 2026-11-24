@@ -1,6 +1,6 @@
 interface:
   display_name: "Chany's Studio"
-  short_description: "광고·마케팅 캠페인을 분야별 전문 제작 스킬로 연결"
+  short_description: "제품사진으로 Behance 레퍼런스 찾기와 광고 이미지·영상 제작"
   default_prompt: "$chany-studio 챠니 스튜디오 시작하기"
 dependencies:
   tools:

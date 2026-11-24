@@ -25,6 +25,8 @@ Official model references:
 
 ## Controlled override
 
+The [Work number-to-preview route](photo-reference-execution.md#work-photo-interview-number-to-preview) is a scoped exception for one disclosed, included native ChatGPT preview with two real inputs. If the built-in tool does not expose a model name, record “native ChatGPT image tool, model undisclosed” and proceed within that scope. It does not change the plugin model default for other work, authorize an external upload or waive paid preflight.
+
 Use another model or provider only when at least one condition is true:
 
 - the user explicitly requests the alternate model or provider for the current asset or project
