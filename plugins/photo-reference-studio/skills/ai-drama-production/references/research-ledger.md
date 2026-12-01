@@ -51,6 +51,33 @@ DirectorSKILL 고정 커밋: `c65ae0d14457053efb1e354c7e7f7e120d97fad1`. 원래 
 
 원본의 짧은 컷, 단일 화자, 재시도 횟수, FPS 같은 강한 기본값은 유용한 출발점일 수 있으나 모든 작품·모델에 대한 법칙은 아니다. 상위 `ai-drama-production`은 실제 기능·예산·장면 목적을 확인하게 한다. 외부 자료의 문장을 대량 복사해 새 스킬을 만들지 않고, 원본은 라이선스와 함께 별도 보존했다.
 
+## Threads 국내 AI 영상 제작자 관찰
+
+확인일 2026-12-01. 출발점은 [AI 영상 제작자를 분야별로 꼽은 게시글](https://www.threads.com/@temny.art/post/DgSSl3ZI96O)이다. 그 게시글이 고른 19개 공개 계정의 프로필 소개, 최근 게시글 본문, 미디어 탭의 썸네일 약 15장씩을 확인했다. 영상을 재생하거나 소리를 듣지 않았으므로 컷 길이·연기·음향의 품질은 판단하지 않았다. 팔로워·조회수·좋아요는 확인 시점에 화면에 표시된 값이며, 그 방법이 성과의 원인이라는 증거로 쓰지 않는다. 위 2026-11-10 조사에서 Threads 출처를 확보하지 못했던 공백을 이 관찰로 일부 채운다.
+
+| 분류 | 계정 | 관찰한 강점 | [기획과 연재 설계 기준](concept-and-series-engine.md)에 반영 |
+|---|---|---|---|
+| 연출 | [@fantasoner](https://www.threads.com/@fantasoner) | 원작 웹툰을 원작사와 함께 영상화. 7분 제한에 맞춰 콘티의 약 30%를 덜어냈다고 밝힘 | 5절 덜어낼 순서 |
+| 연출 | [@outofline_korea](https://www.threads.com/@outofline_korea) | 역사적 피란을 눈사람 가족 이야기로 바꾸고, 인물의 연약함을 얼음 재질로 표현했다고 설명. 감정은 대사 대신 상황으로 전달 | 2절 실제 사건 × 다른 존재, 3절 |
+| 연출 | [@genv_lab](https://www.threads.com/@genv_lab) | 3막 구조의 장편 SF를 회차로 공개. 인기 조연의 외전을 따로 제작 | 4절 외전, 5절 가로 장편 |
+| 애니 | [@grab.ho](https://www.threads.com/@grab.ho) | 동물이 주인공인 정서 중심 단편. 작품마다 감정 하나를 중심에 둠 | 5절 공모전 단편 |
+| 애니 | [@mayjun_sydney](https://www.threads.com/@mayjun_sydney) | 지역을 상징하는 동물을 주인공으로 한 애니메이션 단편 | 2절 섞기 |
+| 애니 | [@imhealingmachine](https://www.threads.com/@imhealingmachine) | 애니메이션 그림체 수십 종의 프롬프트를 공개해 관심을 모음. 픽셀아트 등 그림체를 폭넓게 다룸 | 7절 그림체 비교와 고정 |
+| 확산 | [@xazinga](https://www.threads.com/@xazinga) | 반복 가상 인물과 동물 밈 연작. 새 생성 모델이 공개되면 바로 시험 결과를 게시 | 4절 반복 캐릭터 |
+| 확산 | [@pyona_ai](https://www.threads.com/@pyona_ai) | 한눈에 알아보는 가상 주인공을 매번 다른 장르 상황에 넣음. 게시글은 영어 한 문장의 설정이 전부 | 1절 한 줄 설정, 4절 반복 공식 |
+| 확산 | [@ming.ai_](https://www.threads.com/@ming.ai_) | 강한 판타지 화면에 짧은 제목이나 인용 한 줄만 붙임 | 1절 |
+| 확산 | [@bitgurny](https://www.threads.com/@bitgurny) | 웹소설 제목 관습을 비튼 패러디. 대작 판타지 화면에 사소한 웃음 포인트. 영어·일본어 병기 | 2절 장르 × 일상, 장르 관습 |
+| 미감 | [@kalsentic](https://www.threads.com/@kalsentic) | 가상 아이돌 그룹의 뮤직비디오와 화보 수준의 아트디렉션 | 5절 뮤직비디오·가상 아이돌 |
+| 미감 | [@nyn.ai](https://www.threads.com/@nyn.ai) | 일관된 화보 톤. 주인공과 닮은 동물을 짝으로 둔 연재 | 4절 짝 |
+| 모션 | [@ssaengcho](https://www.threads.com/@ssaengcho) | 편집 도구 없이 언어 모델로 모션그래픽을 만드는 교육 | 반영 없음. `chany-motion-design`에 같은 범위의 기준이 이미 있음 |
+| 모션 | [@sequence_ai](https://www.threads.com/@sequence_ai) | 릴스 자막 모션을 스킬 묶음으로 제공. 폰트별 자간·장평 조정 | 반영 없음. 상자·말풍선 자막은 이 플러그인의 자막 기준과 다름 |
+| 연재 | [@koreansitcom](https://www.threads.com/@koreansitcom) | 옛 시트콤의 화면 문법을 빌린 패러디. 작업 도용 피해를 공개 | 2절 추억의 형식 × 새 인물. 실존 배우·상표는 제외 |
+| 연재 | [@leeekeeem](https://www.threads.com/@leeekeeem) | 동물 캐릭터 시트콤 연재. 다른 제작자와 캐릭터를 함께 씀 | 4절 합동 |
+| 연재 | [@dra9oncinema](https://www.threads.com/@dra9oncinema) | 30부작으로 계획한 가로 장편 연재. 시청의 50~60%가 TV라고 밝힘. 큰 한국어 문구와 감정이 강한 얼굴의 썸네일 | 5절 가로 장편과 썸네일 |
+| 연재 | [@steelcut.studio](https://www.threads.com/@steelcut.studio) | 병맛 로맨스판타지 연재 안에 협찬을 한 편으로 넣고 협찬 표시를 붙임 | 6절 |
+
+채택하지 않은 것: 특정 계정의 캐릭터·그림체·제목·문구, 조회수를 근거로 한 형식 간 우열, 생성 도구의 저작권 차단을 다른 원본으로 우회했다는 게시글의 방법. 제작자의 수상·성과 주장은 독립 확인하지 않았다.
+
 ## 조사 갱신 방법
 
 도구 선택이 필요할 때 현재 공식 기능·가격부터 확인한다. 커뮤니티 새 사례는 날짜, 실제 제작자 여부, 공개 결과물, 구체적 실패·수정, 상업적 이해관계를 기록한다. 가능한 경우 원본 영상을 실제 재생해 본문 설명과 대조한다. 논쟁 중인 방법은 대표 장면에서 시험하며 미검증 임곗값을 제작 규칙으로 추가하지 않는다.

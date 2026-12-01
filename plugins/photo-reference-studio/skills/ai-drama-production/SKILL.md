@@ -2,7 +2,7 @@
 name: ai-drama-production
 description: Develop and produce narrative AI films, episodic short dramas and branded fiction. Use for scripts, scenes, dialogue and storyboards (드라마 대본·콘티), including text-only planning, as well as continuity, shot production, editing and quality review.
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # AI 드라마 제작
@@ -22,6 +22,7 @@ Apply [reference roles and continuity](../chany-studio/references/reference-role
 | 요청 / 현재 상태 | 읽을 자료 | 실제 결과물 |
 |---|---|---|
 | 기획·시리즈·시놉시스·대본 | [story-development.md](references/story-development.md) | 브리프, 바이블, 회차 개요, 대본 중 요청 범위 |
+| 아이디어 고르기·한 줄 설정·반복 캐릭터·공개 형식·협찬 편 | [concept-and-series-engine.md](references/concept-and-series-engine.md) | 한 줄 설정 후보와 선택 이유, 캐릭터 카드, 형식별 길이·덜어낼 순서, 협찬 편 설계, 기획 검수 |
 | 연속 숏드라마·회차별 제작 패키지 | [short-drama-workflow.md](references/short-drama-workflow.md) | 타깃 공감 근거, 회차 인과, 반응 컷, 생성·편집 순서 |
 | 세로 숏드라마의 회차·대사·구도·리듬 설계 | [short-drama-craft.md](references/short-drama-craft.md) | 시간대별 회차 설계, 훅·끝 갈고리 유형, 대사 분량, 세로 구도, 컷 리듬, 소리·자막 |
 | 콘티·숏리스트의 컷 단위 설계 | [shot-design-standard.md](references/shot-design-standard.md) | 컷마다 17개 항목(크기·카메라·렌즈·구도·빛·행동·연기·연속성·통과 기준) |
@@ -40,13 +41,14 @@ Apply [reference roles and continuity](../chany-studio/references/reference-role
 
 ## 설계의 깊이 — 생성 전에 채워야 하는 것
 
-결과물의 수준은 생성 전에 얼마나 구체적으로 정했는지에서 갈린다. 아래 세 가지가 채워지기 전에는 해당 단계를 "설계됨"이라고 하지 않는다.
+결과물의 수준은 생성 전에 얼마나 구체적으로 정했는지에서 갈린다. 아래 네 가지가 채워지기 전에는 해당 단계를 "설계됨"이라고 하지 않는다.
 
+0. **기획:** [기획과 연재 설계 기준](references/concept-and-series-engine.md)의 기획 검수 8항목. 한 줄 설정, 공개 형식, 연재라면 캐릭터 카드까지 정한다. 이미 승인된 기획이 있으면 다시 만들지 않고 빠진 항목만 채운다.
 1. **회차:** [세로 숏드라마 현장 기준](references/short-drama-craft.md)의 회차표 필수 항목과 설계 검수 8항목. 세로 숏드라마가 아니면 해당하는 항목만 쓴다.
 2. **컷:** [컷 설계 기준](references/shot-design-standard.md)의 17개 항목. 카메라 높이·각도·렌즈 느낌·구도·주광 방향·시작과 끝 상태·통과 기준이 비어 있는 컷은 콘티가 아니라 메모다.
 3. **프롬프트:** [생성 프롬프트 기준](references/generation-prompt-standard.md)의 블록 구성과 제출 전 점검. 기준 이미지 프롬프트는 9개 블록, 영상 프롬프트는 11개 블록을 순서대로 쓴다.
 
-요청이 기획·대본까지라면 1번만, 콘티까지라면 2번까지 적용한다. 사용자가 간단한 초안만 원하면 그 범위로 줄이되, 줄인 항목을 결과에 밝힌다. 이 기준은 설계 문서의 완성도를 다룬다. 유료 생성의 승인이나 완성 영상의 합격을 대신하지 않는다.
+요청이 아이디어·기획까지라면 0번만, 대본까지라면 1번까지, 콘티까지라면 2번까지 적용한다. 사용자가 간단한 초안만 원하면 그 범위로 줄이되, 줄인 항목을 결과에 밝힌다. 이 기준은 설계 문서의 완성도를 다룬다. 유료 생성의 승인이나 완성 영상의 합격을 대신하지 않는다.
 
 ## 제작 순서와 통과 기준
 

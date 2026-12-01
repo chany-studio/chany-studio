@@ -8,6 +8,10 @@ For an adult editorial look, test restrained expressions, clear silhouettes, asy
 
 Derive the palette from approved art. Assign colors to roles: ground, body, information, accent and warning if relevant. Compare the actual skin/character/map/text combination; an isolated swatch cannot establish readability. Typography belongs in editable design layers when exact wording, licensed fonts or recurring hierarchy matter.
 
+## Lock a series style before cuts
+
+When a project is animated or strongly stylized, fix one style frame before producing cuts. If several styles are under consideration, render the same scene once in each candidate and compare them side by side; do not choose from unrelated sample images. Record the decision as named traits: line weight or no line, fill method (flat, gradient, textured), number of shadow steps, face and eye proportions, background detail density and motion feel (smooth or deliberately stepped). Store the accepted prompt and style frame in the project and reuse them for later episodes instead of re-describing the look. A style is described by its visible traits, never by another creator's name or signature work; see the drama skill's [concept and series standard](../../ai-drama-production/references/concept-and-series-engine.md) section 7.
+
 ## Specify reference responsibilities
 
 | Reference | Controls | Must not silently control |

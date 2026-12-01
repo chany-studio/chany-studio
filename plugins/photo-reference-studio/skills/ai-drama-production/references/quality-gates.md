@@ -38,7 +38,7 @@
 
 정지 화면으로는 정체성·의상·빛·구도만 볼 수 있다. 시선의 움직임, 표정의 순서, 접촉, 입 모양, 움직임은 재생해야 판정한다. 소리를 듣지 못했으면 입 모양과 대사 항목은 미확인이다.
 
-설계 단계의 검수는 [세로 숏드라마 현장 기준 8절](short-drama-craft.md), [컷 설계 기준 9절](shot-design-standard.md), [생성 프롬프트 기준 5절](generation-prompt-standard.md)을, 완성본 검수는 [마감 기준 5절](finishing-standard.md)을 쓴다.
+기획 단계의 검수는 [기획과 연재 설계 기준 8절](concept-and-series-engine.md)을, 설계 단계의 검수는 [세로 숏드라마 현장 기준 8절](short-drama-craft.md), [컷 설계 기준 9절](shot-design-standard.md), [생성 프롬프트 기준 5절](generation-prompt-standard.md)을, 완성본 검수는 [마감 기준 5절](finishing-standard.md)을 쓴다.
 
 ## 단계별 확인
 
