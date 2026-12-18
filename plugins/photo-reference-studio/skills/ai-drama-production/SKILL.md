@@ -2,7 +2,7 @@
 name: ai-drama-production
 description: Develop and produce narrative AI films, episodic short dramas and branded fiction. Use for scripts, scenes, dialogue and storyboards (드라마 대본·콘티), including text-only planning, as well as continuity, shot production, editing and quality review.
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
 ---
 
 # AI 드라마 제작
@@ -38,6 +38,14 @@ Apply [reference roles and continuity](../chany-studio/references/reference-role
 | 광고 같은 낭독·경직된 표정 수정 | [acting-dialogue.md](references/acting-dialogue.md) | 인물별 연기 과제, 듣는 반응, 대사 시험 |
 | 동선·카메라·물체 접촉·춤의 반복 오류 | [blocking-motion.md](references/blocking-motion.md) | 공간 스케치 또는 프리비즈와 동작 연결 |
 | 공식 튜토리얼의 근거 확인 | [higgsfield-source-ledger.md](references/higgsfield-source-ledger.md) | 출처별 채택·수정·제외 및 검토 한계 |
+| 유료 생성 전 통과 검사·독립 검수자에게 넘기기 | [field-craft-gates.md](references/field-craft-gates.md) | 원칙별 적을 것과 막는 검사, 글 독자·스크립터에게 넘길 자료와 받을 형식 |
+| 콘티의 축·시선·샷 크기·거리 자동 검사 | [field-camera-and-space.md](references/field-camera-and-space.md), [콘티 양식](assets/conti-template.json) | 콘티 JSON, `check_conti.py` 결과, 컷별 배경 문장 |
+| 생성 전에 구도를 눈으로 확인(블렌더 콘티) | [blender-previz.md](references/blender-previz.md), [blender-previz-practice.md](references/blender-previz-practice.md), [blender-previz-field-notes.md](references/blender-previz-field-notes.md) | 움직이는 콘티, 컷 모음 그림, 화면 검사표, 장소 안내 그림 |
+| 표정이 굳음·눈이 안 웃음·대사가 딱딱함, 연기 지시문 작성 | [acting-direction-block.md](references/acting-direction-block.md), [acting-expression-bank.md](references/acting-expression-bank.md), [acting-templates.md](references/acting-templates.md) | 지시문에 넣을 연기 블록, 또는 기존 지시문의 진단과 고친 글 |
+| 컷마다 얼굴·옷·소품·장소가 바뀜, 참조 그림 준비와 생성 단위 나누기 | [continuity-order-of-work.md](references/continuity-order-of-work.md), [continuity-reference-kit.md](references/continuity-reference-kit.md), [continuity-prompt-skeleton.md](references/continuity-prompt-skeleton.md) | 참조 묶음 계획, 생성 단위 계획, 지시문 뼈대 |
+| 현장 순서, 컷 넘김과 말 간격, 모델별 지시문과 생성 전 점검표 | [field-process.md](references/field-process.md), [field-cut-and-edit.md](references/field-cut-and-edit.md), [field-model-prompts.md](references/field-model-prompts.md) | 보완표, 전환표와 실측 값, 채운 점검표 |
+| 실제 제작에서 지적받고 고친 규칙 | [field-rules.md](references/field-rules.md) | 단계별 규칙과 있었던 일 |
+| 미드저니 그림을 미드저니 영상으로 움직이기 | [midjourney-video.md](references/midjourney-video.md) | 동작문, 화면 설정, 확인할 지점 |
 
 ## 설계의 깊이 — 생성 전에 채워야 하는 것
 
@@ -55,7 +63,7 @@ Apply [reference roles and continuity](../chany-studio/references/reference-role
 1. **이야기:** 욕구, 방해, 선택, 결과의 인과를 검토한다. 브랜드 혜택은 인물의 행동과 상황 변화로 드러낸다.
 2. **프리비즈:** 임시 낭독과 콘티로 시간·웃음·침묵·정보량을 확인한다. 음성 측정 전 러닝타임은 가정이다. 기획만 했다면 제작 완료라고 하지 않는다.
 3. **연속성:** 인물·의상, 공간도·카메라 축, 소품 상태, 빛 방향, 목소리를 고정한다. 기준 자산은 파일과 버전으로 연결한다.
-4. **대표 장면 시험:** 핵심이면서 어려운 짧은 장면에서 두 인물의 시선·대사·반응·소품 접촉·편집 연결을 확인한다. 합격한 조건으로 확장한다.
+4. **대표 장면 시험:** 핵심이면서 어려운 짧은 장면에서 두 인물의 시선·대사·반응·소품 접촉·편집 연결을 확인한다. 합격한 조건으로 확장한다. 유료 생성 전에는 [현장 통과 검사](references/field-craft-gates.md)의 검사 결과를 제작 기록에 붙인다.
 5. **컷 제작:** 기준 이미지부터 확인한다. 컷마다 이야기 기능, 시작·끝 상태, 행동, 카메라, 소리, 연속성과 사용 구간을 적는다. 실제 지원 기능에 맞춰 생성한다.
 6. **편집·음향:** 하나의 프레임 기준 타임라인에 배치한다. [마감 기준](references/finishing-standard.md)의 패스 순서(조립→이야기→연기·반응→리듬→그림 잠금→소리→색→글자→출력)로 진행한다. 반응·시선·소리의 연결을 보며 편집하고 대사·환경음·효과·음악을 분리 보관한다.
 7. **검수·인계:** 최종 출력 파일을 처음부터 끝까지 정상 속도로 재생하고 결함 구간을 다시 확인한다. 재생·청취 도구가 없으면 미수행으로 남긴다. 대본과 사실, 자산과 출력본, 프로젝트의 재개 가능 상태를 대조한다.
@@ -83,8 +91,10 @@ Apply [reference roles and continuity](../chany-studio/references/reference-role
 ```bash
 python3 <skill-dir>/scripts/check_production.py <manifest.json> --mode plan
 python3 <skill-dir>/scripts/check_production.py <manifest.json> --mode release
+python3 <skill-dir>/scripts/check_conti.py <콘티.json> --out <결과.md>
+python3 <skill-dir>/scripts/previz.py <콘티.json> <새 폴더>
 ```
 
-종료 코드 0은 해당 모드의 **기록 검사** 통과다. `release`는 파일과 검토 기록이 부족하면 실패해야 한다. 검사 통과를 근거로 존재하지 않는 재생 검수나 공개 승인을 만들어내지 않는다.
+`check_production.py`의 종료 코드 0은 해당 모드의 **기록 검사** 통과다. `check_conti.py`와 `previz.py`의 종료 코드 0은 평면도 계산과 모형 화면의 통과이고, 얼굴·연기·소리는 보지 않는다. `previz.py`는 블렌더가 설치된 환경에서만 돈다. `release`는 파일과 검토 기록이 부족하면 실패해야 한다. 검사 통과를 근거로 존재하지 않는 재생 검수나 공개 승인을 만들어내지 않는다.
 
 결과에는 완성한 것, 실제 테스트, 미검증/보류 항목과 필요한 다음 작업을 적는다. 한국어는 프로젝트의 검수 지침을 적용하고 의미·숫자·인용을 최종 대조한다.

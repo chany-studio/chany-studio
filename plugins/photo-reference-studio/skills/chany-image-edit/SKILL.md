@@ -28,6 +28,8 @@ Before a generative still-image edit, read and follow the shared [image model de
 
 For an explicit product/service replacement in a chosen reference layout, follow [reference insertion](../chany-studio/references/reference-insertion.md) before applying a new-scene default. Keep this skill as owner when its deliverable fits.
 
+When several real photos must become one picture and the objects carry lettering, labels or countable units (a vehicle plus stacked goods, a sign plus a storefront), or the complaint is distortion, a crooked background or mismatched camera height, read [photo flatten and composite](references/photo-flatten-composite.md). Flatten and place with the bundled scripts, let the image model draw only background, contact shadow and broad light, then paste the original object pixels back and open the review images.
+
 ## Workflow
 
 Interpret everyday revisions as the smallest affected change: "더 밝게" is not permission to redesign the composition; "글자만 크게" should prefer editable typography; "덜 광고 같게" may need one short choice about copy density versus visual styling. Compare unchanged regions after editing. Generative preservation is a target to verify, never a guarantee of pixel identity; if the request requires exact untouched pixels, use a supported mask/composite workflow or disclose the limitation before execution.

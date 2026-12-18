@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>영상 비교</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101615;color:#eaf1ef;font:16px/1.5 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:clamp(14px,3vw,36px)}h1{font-size:clamp(22px,4vw,32px);margin:.3em 0}h2{font-size:15px;color:#afc6c0;margin:1em 0 .4em}p{margin:0 0 12px;color:#c5d6d2}video{display:block;width:100%;max-height:62vh;background:black}button,a{font:inherit;color:inherit;background:#23302e;border:1px solid #3e5450;padding:9px 14px;border-radius:8px;min-height:44px}button{cursor:pointer}button[aria-pressed=true]{color:#0f231d;background:#9be2bb}button:focus-visible,a:focus-visible{outline:3px solid #ffc25d}nav{display:flex;gap:8px;flex-wrap:wrap}output{display:block;margin-top:8px;font-size:14px;color:#b3cbc4}#note{margin-top:12px;overflow-wrap:anywhere}
+</style>
+<main>
+<h1 id="title"></h1>
+<p>버전을 바꾸면 같은 재생 시점에서 이어집니다.</p>
+<video id="player" controls playsinline preload="metadata"></video>
+<output aria-live="polite" id="status"></output>
+<h2>비교할 영상</h2><nav id="versions" aria-label="비교할 영상"></nav>
+<p id="note"></p>
+<h2>보실 곳</h2><nav id="moments" aria-label="보실 곳"></nav>
+</main>
+<script>
+/* In the copy, change only this object: real local relative paths, and times in seconds.
+   No external script, no signed or authenticated URL. On-screen labels are Korean for the viewer. */
+const project = {
+  title: "시안 비교",
+  versions: [
+    {name:"A", file:"A.mp4", note:"첫 번째 시안"},
+    {name:"B", file:"B.mp4", note:"두 번째 시안"}
+  ],
+  moments: [[0,"처음"],[2,"동작 연결"]]
+};
+const el = id => document.getElementById(id);
+const v=el("player"), statusBox=el("status");
+document.title=el("title").textContent=project.title;
+let selected=-1, saved=0, pending=false, resume=false, generation=0, intended=null, refused=false;
+/* A usable file is a relative path on this page's own protocol and host. It may climb with ../ to a sibling folder. */
+function local(file) {
+  const raw=String(file).replace(/[\u0000-\u0020\u007f-\u009f]/g,"");
+  if(!raw || /^[a-z][a-z0-9+.\-]*:/i.test(raw) || /^[\/\\]/.test(raw)) return false;
+  try{const u=new URL(String(file),location.href);return u.protocol===location.protocol && u.host===location.host}catch(e){return false}
+}
+function button(parent,label,fn) {
+  const b=document.createElement("button");
+  b.type="button";b.textContent=label;b.onclick=fn;
+  el(parent).append(b);return b;
+}
+function seek(t) {
+  saved=t;
+  if (!pending && v.readyState>=1) {
+    const last=Math.max(0,v.duration-0.05);
+    intended=t>last?t:null; /* a shorter version shows its end; the wanted time is kept for the next one */
+    v.currentTime=Math.min(t,last);
+  }
+}
+function select(i) {
+  if(i===selected && !v.error) return;
+  const token=++generation;
+  if(!pending && selected>=0 && !v.error && !refused){ /* a version that failed to load or was refused has no time worth keeping */
+    const cut=intended!==null && Math.abs(v.currentTime-Math.max(0,v.duration-0.05))<0.3 && (v.paused||v.ended);
+    saved=cut?intended:v.currentTime;
+    if(!cut) resume=!v.paused && !v.ended; /* a shorter version that ran out keeps the earlier playing state */
+  }
+  refused=false;
+  selected=i;pending=true;v.pause();
+  const row=project.versions[i];
+  Array.from(el("versions").children).forEach((b,n)=>b.setAttribute("aria-pressed",String(n===i)));
+  statusBox.textContent=row.name+" 불러오는 중";
+  el("note").replaceChildren(document.createTextNode(row.note+"　"));
+  if(!local(row.file)){ /* relative local paths only: no scheme, no host, no absolute path */
+    refused=true;pending=false;v.removeAttribute("src");v.load();
+    statusBox.textContent=row.name+" 같은 폴더 기준의 상대 경로만 쓸 수 있습니다.";return;
+  }
+  const link=document.createElement("a");link.href=row.file;link.textContent="파일 열기";el("note").append(link);
+  v.onloadedmetadata=async()=>{
+    if(token!==generation) return;
+    pending=false;seek(saved);
+    statusBox.textContent=row.name+" · "+v.duration.toFixed(2)+"초";
+    if(resume) try{await v.play()}catch(e){if(token===generation) statusBox.textContent="재생 버튼을 눌러 주세요."}
+  };
+  v.onerror=()=>{if(token===generation){pending=false;statusBox.textContent=row.name+" 파일 경로와 코덱을 확인하세요."}};
+  v.src=row.file;v.load();
+}
+project.versions.forEach((row,i)=>button("versions",row.name,()=>select(i)));
+project.moments.forEach(([t,label])=>button("moments",t.toFixed(2)+"초 · "+label,()=>seek(t)));
+select(0);
+</script>
+</html>

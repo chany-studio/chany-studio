@@ -6,3 +6,6 @@
 
 # Local Moai runtime state
 .moai/
+
+# Local list of private names for the release name check (never committed)
+.private-names
