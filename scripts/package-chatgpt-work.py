@@ -32,7 +32,7 @@ def package(destination):
                 raise ValueError(f'Expected regular tracked file: {relative}')
             files.append((path, relative))
     skill_count = sum(relative.endswith('/SKILL.md') for _, relative in files)
-    if skill_count != 44:
+    if skill_count != 45:
         raise ValueError(f'Review package scope before publishing: {skill_count} skills')
     destination = Path(destination).resolve()
     # Exclusive creation preserves an existing release archive.

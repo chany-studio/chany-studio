@@ -174,7 +174,7 @@ test('entry contracts connect reference insertion, optional Metricool and contin
   assert.match(await get('chany-image-edit'), /reference-insertion\.md/);
   assert.match(await get('ai-drama-production'), /reference-roles-and-continuity\.md/);
   const runtime = await readFile(new URL('../skills/chany-studio/references/image-generation-runtime.md', import.meta.url), 'utf8');
-  assert.match(runtime, /Preserve an existing project's explicit or recorded model policy/);
+  assert.match(runtime, /A model the user or an approved brief chose on purpose stays/);
   assert.match(runtime, /GPT Image 2\.5 \(`gpt_image_2_5`\)/);
   assert.match(runtime, /Do not rewrite existing project records on load/);
   const routing = await readFile(new URL('../skills/chany-studio/references/routing.md', import.meta.url), 'utf8');

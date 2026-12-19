@@ -210,11 +210,13 @@ asset_matrix: []
 accepted_assets: []
 remaining_uncertainties: []
 still_image_model_policy:
-  default_model: "gpt_image_2_6"
+  selection: "per-asset"
+  pinned_model: ""
+  pinned_reason: ""
   active_override: ""
   override_reason: ""
   override_scope: []
-  status: "default | override-approved | unavailable"
+  status: "per-asset | pinned | change-approved | unavailable"  # a record from before 2.24.0 (default_model, status default or override-approved) is read as image-generation-runtime.md "State record" says
 specialist_handoffs: []
 paid_generation_approvals:
   - paid_approval_id: ""

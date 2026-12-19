@@ -38,7 +38,7 @@ Record at least three concrete composition anchors and compare them with the inp
 
 ## Check the actual image inputs before submission
 
-Follow [product insertion](product-insertion.md), [reference insertion](reference-insertion.md), the existing source/cost confirmation and [image runtime](image-generation-runtime.md). Keep their model and authorization rules; do not silently relabel a host-selected unknown model as GPT Image 2.6.
+Follow [product insertion](product-insertion.md), [reference insertion](reference-insertion.md), the existing source/cost confirmation and [image runtime](image-generation-runtime.md). Keep their model and authorization rules; do not silently relabel a host-selected unknown model with a model name the tool did not confirm.
 
 The actual generation request must contain **both** the user's product image and the **selected** reference image, with their roles stated in the prompt or supported role fields. Merely showing a web image earlier, quoting its URL, or describing it in text is not evidence that the generator received it. Check the resolved files/media IDs against the approved ordered input list. Do not replace the selected reference with the source product photo, another candidate or the previous failed output.
 

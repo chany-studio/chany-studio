@@ -1,7 +1,7 @@
 {
   "name": "photo-reference-studio",
   "displayName": "Chany's Studio",
-  "version": "2.23.0",
+  "version": "2.24.0",
   "description": "Chany's Studio: put real products and services into chosen references, discover fitting examples, and create images and videos with source fidelity, current model checks and bounded revisions.",
   "author": {
     "name": "Chany",
@@ -57,7 +57,10 @@
     "interactive-project-interview",
     "publication-review",
     "paid-generation-safety",
-    "gpt_image_2_6",
+    "model-selection",
+    "midjourney-v9",
+    "muse-2",
+    "model-prompting",
     "agents",
     "after-effects",
     "premiere-pro",

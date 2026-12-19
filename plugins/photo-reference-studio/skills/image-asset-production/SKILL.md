@@ -19,7 +19,7 @@ Record the shot purpose, framing, output canvas, maximum visible size, motion, a
 
 ## Generate through the selected surface
 
-Use Chany's Studio's shared [image-generation runtime](../chany-studio/references/image-generation-runtime.md) and the host's image instructions when available. Preserve the GPT Image 2.6 default and approved scoped overrides; report unavailable model selection honestly. Honor the user's chosen provider within that contract. Route generated assets through `chany-media-production-loop`; use current tool arguments, not guessed model IDs or APIs. Do not silently switch to a paid service or CLI to fix ordinary quality issues.
+Use Chany's Studio's shared [image-generation runtime](../chany-studio/references/image-generation-runtime.md) and the host's image instructions when available. Select the model per asset under that contract, keep the model of an asset set already in production, and report unavailable model selection honestly. Honor the user's chosen provider within that contract. Route generated assets through `chany-media-production-loop`; use current tool arguments, not guessed model IDs or APIs. Do not silently switch to a paid service or CLI to fix ordinary quality issues.
 
 Inspect local edit targets with the available image viewer first. Use local reference paths when supported and all targets have paths; otherwise use the smallest supported recent-image selection containing the targets. Follow the live schema if it differs. Request actual transparency for cutouts and verify the returned alpha. A checkerboard painted into RGB pixels is not transparency.
 

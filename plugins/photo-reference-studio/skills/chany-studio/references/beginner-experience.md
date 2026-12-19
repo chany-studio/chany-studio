@@ -32,7 +32,7 @@ New identity-sensitive generated video keeps its still-first order: tell the use
 - When a concept must be named, use plain words: 기본에 충실한 안, 감성 연출 안, 제품 특징을 강조한 안. Use 레퍼런스 분석 instead of Visual DNA, 검색 범위 instead of L1/L2, 구매 이유 분석 instead of JTBD, 사진 배경 제거(누끼) instead of cutout, 행동 유도 문구(버튼 문구) instead of CTA.
 - Keep photography, film and design terminology and production prompts internal unless the user asks to see or learn them. Describe the visible outcome in everyday words through [plain-language-direction.md](plain-language-direction.md); users do not need to study vocabulary.
 - Keep a turn short: result or question first, explanation after, no tables unless the user is comparing options.
-- Name the model or template actually resolved for this job once in the confirmation card (GPT Image 2.6 by default, or for example Marketing Studio Image or a named Higgsfield template). If the host hides the model, write "기본 모델(확인 불가)" rather than claiming GPT Image 2.6. Do not explain model routing.
+- Name the model or template actually resolved for this job once in the confirmation card (for example GPT Image 2.6, Seedream 5.5, Marketing Studio Image or a named Higgsfield template), with a few plain words on why it fits this job. If the host picks or hides the model, write "도구가 고른 모델(이름 확인 불가)" rather than claiming a model name. Do not explain model routing.
 
 ## 3. The confirmation card
 
@@ -47,13 +47,13 @@ Before any paid generation, keep the full `paid_generation_approval` record inte
 - 참고 사진: 3번(Behance, 다른 사람의 작품)을 Higgsfield에 참고 입력으로 보냅니다. 결과가 원본과 너무 비슷하면 광고에 쓰지 마세요
 - 방향: 제품의 모양과 라벨은 지키고, 참고 사진처럼 오른쪽 아래에 두어 약간 아래에서 새로 촬영한 느낌으로 만들어요
 - 들어갈 문구: "하루 한 번, 촉촉하게" / 버튼: 지금 구매하기
-- 사용 도구: Higgsfield · GPT Image 2.6 · 고화질 2K (실제로 쓰는 모델·템플릿 이름)
+- 사용 도구: Higgsfield · (이 작업에 고른 모델 이름) · 고화질 2K · 고른 이유 한 줄
 - 비용: 1장 12 크레딧 · 2장 24 크레딧 (현재 잔액 240)
 ```
 
 Use the server-returned cost and balance. When they are unavailable, write "비용: 확인할 수 없어요. 생성 전에 Higgsfield에서 잔액을 확인해 주세요" and do not guess. The illustrative numbers above are examples only and never a price reference.
 
-For a task-fit alternate, add one line explaining the concrete reason and any trade-off, for example "추천 이유: 배경만 고치도록 영역을 지정할 수 있는 도구를 제안해요. 제품은 원본과 비교해 확인해요." Show the requested default, exact proposed model/mode and affected assets with the current quote in this same card. No separate model-selection interview; no alternate execution until this card is approved. For deterministic or free local work, show the bounded change without inventing a paid generation stage. Exact technical prompts stay in the internal record and are shown only on request.
+For a task-fit alternate, add one line explaining the concrete reason and any trade-off, for example "추천 이유: 배경만 고치도록 영역을 지정할 수 있는 도구를 제안해요. 제품은 원본과 비교해 확인해요." Show the model first selected, the exact proposed model/mode and the affected assets with the current quote in this same card. No separate model-selection interview; no alternate execution until this card is approved. For deterministic or free local work, show the bounded change without inventing a paid generation stage. Exact technical prompts stay in the internal record and are shown only on request.
 
 Omit the 레퍼런스, 준비, and 참고 사진 lines when they do not apply. Do not make paid background removal a default preparation stage; include it only when actually needed/requested. The direction line must describe this reference's observable composition, not reuse the example angle or promise background-only work for a reshoot. The 참고 사진 line is mandatory whenever a reference image will be sent to the generation service; approving a card without it never authorizes that upload. Offer these choices through the host's question tool, or as numbered text if none exists:
 

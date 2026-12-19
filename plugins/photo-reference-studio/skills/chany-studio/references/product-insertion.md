@@ -1,6 +1,6 @@
 # Product insertion pipeline
 
-This is the core Chany's Studio job: the user supplies a product photo or service evidence and a desired reference, or the studio finds one. Put the actual offer into the selected composition. Follow the user's requested boundary: preserve the reference layout and replace its subject through [reference insertion](reference-insertion.md), create a new reference reshoot, or make a bounded edit under [reference-led-design.md](reference-led-design.md). Services use actual UI, space, logo, approved copy or process assets; never require a physical product photo for a service. The [beginner experience](beginner-experience.md), [paid runtime](higgsfield-runtime-contract.md) and [image model default](image-generation-runtime.md) still apply.
+This is the core Chany's Studio job: the user supplies a product photo or service evidence and a desired reference, or the studio finds one. Put the actual offer into the selected composition. Follow the user's requested boundary: preserve the reference layout and replace its subject through [reference insertion](reference-insertion.md), create a new reference reshoot, or make a bounded edit under [reference-led-design.md](reference-led-design.md). Services use actual UI, space, logo, approved copy or process assets; never require a physical product photo for a service. The [beginner experience](beginner-experience.md), [paid runtime](higgsfield-runtime-contract.md) and [image model selection](image-generation-runtime.md) still apply.
 
 Tool names below describe capabilities. Resolve the actual operation from the live tool list and schema each time; if a capability is missing, use the stated fallback and say so in one plain sentence.
 
@@ -41,7 +41,7 @@ Use the original photo directly when its product is clear. Prepare a cutout only
 
 Apply [two-image fidelity](photo-match-fidelity.md): match the observed reference frame/light, record every legible source label line, inspect the full output and use a targeted AI label correction within the existing bound. When the user chooses AI-only, do not use deterministic label replacement.
 
-Pass both images to the image model as reference inputs. Inspect the model's input roles first: GPT Image 2.6 on the direct Higgsfield MCP exposes `image_references` (checked 2026-11-17), so both images share that role and the prompt must say which image is which, in input order. The Apps connector may instead require canonical `image` roles; translate only through its actual schema. Never pass model-native roles blindly across hosts:
+Pass both images to the image model as reference inputs. Inspect the chosen model's input roles first: for example GPT Image 2.6 on the direct Higgsfield MCP exposes `image_references` (checked 2026-11-17), so both images share that role and the prompt must say which image is which, in input order. The Apps connector may instead require canonical `image` roles; translate only through its actual schema. Never pass model-native roles blindly across hosts:
 
 - image 1, the product photo or verified cutout: the subject authority — actual geometry/proportions, construction, color/material and logo/label facts must be preserved; its original camera view, pose, position, scale and lighting are not locked for a reshoot
 - image 2, the selected reference: the observed composition, camera angle, lighting, palette, surface, props and mood, adapted to the user's product and approved count; never its product family or branding
@@ -58,7 +58,7 @@ For third-party inspiration, replace its subject with the user's offer and exclu
 
 ## 5. Quality settings
 
-Ad work needs explicit quality settings. Inspect the model's parameters and, for GPT Image 2.6, request `quality: high` and `resolution: 2k` for social placements, or `resolution: 4k` when the delivery size needs it, instead of the provider defaults (`low`, `1k` when checked on 2026-11-17). Sunburst is `gpt_image_2_6`, not a `variant` field. Use a supported raster format for product/service references; SVG does not accept them. Actual print readiness also requires suitable pixel dimensions and layout. Show the resolution in the confirmation card and take the price only from the live quote.
+Ad work needs explicit quality settings. Inspect the chosen model's parameters and request the settings that fit the delivery instead of the provider's speed-oriented defaults. On GPT Image 2.6, for example, that is `quality: high` and `resolution: 2k` for social placements, or `resolution: 4k` when the delivery size needs it, instead of `low` and `1k` (checked 2026-11-17); Sunburst is `gpt_image_2_6`, not a `variant` field. A model with no quality field still gets an explicit resolution. Use a supported raster format for product/service references; SVG does not accept them. Actual print readiness also requires suitable pixel dimensions and layout. Show the resolution in the confirmation card and take the price only from the live quote.
 
 ## 6. How many to make
 
@@ -89,9 +89,9 @@ When only more ratios are needed (1:1, 4:5, 9:16, 16:9), extend the accepted ima
 
 ## 11. Model choice
 
-GPT Image 2.6 (`gpt_image_2_6`) remains the still-image default. The live Higgsfield catalog also recommends a dedicated product and advertising route (`marketing_studio_image`). Do not switch silently: use it only when the user chooses it or when a recorded comparison test shows better product fidelity, and name the model used in the confirmation card.
+The still-image model is selected per asset under [image-generation-runtime.md](image-generation-runtime.md); there is no fixed default. The live Higgsfield catalog also lists a dedicated product and advertising route (`marketing_studio_image`). It is one candidate: choose it when the job fits its stated purpose and it accepts both authority images, or when the user chooses it, and name the model used in the confirmation card. Do not switch silently to it after another model was approved.
 
-Historical comparison (2026-09-18) used GPT Image 2.5 and `marketing_studio_image`, not 2.6. It cannot establish 2.6 quality or current relative prices. The 2.18 default is a checked capability/policy update; assess product fidelity on the actual output and never describe this as a completed 2.6 benchmark.
+Historical comparison (2026-09-18) used GPT Image 2.5 and `marketing_studio_image`, not 2.6. It cannot establish 2.6 quality or current relative prices. The 2.18 default of that time was a checked capability/policy update, removed in 2.24.0; assess product fidelity on the actual output and never describe this as a completed 2.6 benchmark.
 
 ## 12. Higgsfield ad templates as references
 

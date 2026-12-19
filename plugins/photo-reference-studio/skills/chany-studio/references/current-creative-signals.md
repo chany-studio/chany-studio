@@ -68,7 +68,7 @@ Reject a signal if it weakens legibility, authority fidelity, product truth, cul
 
 ### GPT Image 2.6
 
-- Use GPT Image 2.6 (Higgsfield ID `gpt_image_2_6`) as the production default; resolve other hosts through their live catalog.
+- These practices apply when GPT Image 2.6 (Higgsfield ID `gpt_image_2_6`) is the model selected for the asset. It is not a default; resolve the model per asset and per host through the live catalog.
 - Structure complex prompts with labelled sections and a stable order: intended use, scene/background, subject, concrete details, composition/light, copy, constraints, output and acceptance.
 - Describe real materials, texture, framing, viewpoint, placement and lighting. Treat lens specifications as look guidance, not exact optical simulation.
 - Index every input and state its authority role.

@@ -9,8 +9,26 @@ export function checkGenerationRequest(input = {}, catalog = snapshot) {
   const errors = [], notes = [];
   const p = input.params ?? {};
   const model = catalog.models.find(m => m.id === p.model);
-  const result = () => ({ ok: errors.length === 0, errors, notes, checked_snapshot: catalog.checked_at, runtime_check_required: true, submission_allowed: false });
-  if (!model) { errors.push('이 검사기에 등록되지 않은 모델입니다. 현재 연결 도구에서 확인하세요.'); return result(); }
+  // ok is true or false for a model in the snapshot, and null (no verdict) for a model outside it.
+  const result = () => ({ ok: errors.length ? false : model ? true : null, covered: Boolean(model), errors, notes, checked_snapshot: catalog.checked_at, runtime_check_required: true, submission_allowed: false });
+  if (typeof p.model !== 'string' || !p.model.trim()) { errors.push('model: 빈칸 없는 문자열이 필요합니다.'); return result(); }
+  // A model outside the snapshot is not an error: the snapshot is dated and the live tool decides.
+  // Only what holds for every model is checked here.
+  if (!model) {
+    for (const [key, value] of Object.entries(p)) {
+      if (['get_cost', 'use_free_gens', 'use_unlim'].includes(key) && typeof value !== 'boolean') errors.push(`${key}: true 또는 false가 필요합니다.`);
+      if (['prompt', 'aspect_ratio', 'folder_id', 'preset_session_id'].includes(key) && (typeof value !== 'string' || !value.trim())) errors.push(`${key}: 빈칸 없는 문자열이 필요합니다.`);
+    }
+    for (const key of ['count', 'batch_size']) if (p[key] !== undefined && (!Number.isInteger(p[key]) || p[key] < 1)) errors.push(`${key}: 1 이상의 정수가 필요합니다.`);
+    if (p.count !== undefined && p.batch_size !== undefined) errors.push('count와 batch_size를 중복 지정하지 마세요. 현재 호스트의 수량 필드 하나로 견적을 확인하세요.');
+    if (p.use_unlim === true && p.use_free_gens === true) errors.push('무료 생성과 무제한 옵션을 함께 쓰지 마세요.');
+    if (p.medias !== undefined && !Array.isArray(p.medias)) errors.push('medias: 입력 목록이 필요합니다.');
+    for (const m of Array.isArray(p.medias) ? p.medias : []) {
+      if (typeof m?.role !== 'string' || typeof m?.value !== 'string' || !m.value.trim() || /^https?:\/\//i.test(m.value)) errors.push('medias: 역할과 가져오기 완료된 미디어 ID가 필요합니다.');
+    }
+    notes.push('이 검사기 목록에 없는 모델입니다. 옵션·길이·입력 한도는 확인하지 못했으니 현재 연결 도구에서 직접 확인하세요.');
+    return result();
+  }
   const params = new Map(model.parameters.map(x => [x.name, x]));
   for (const [key, value] of Object.entries(p)) {
     if (['get_cost', 'use_free_gens', 'use_unlim'].includes(key) && typeof value !== 'boolean') errors.push(`${key}: true 또는 false가 필요합니다.`);
@@ -124,6 +142,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (!process.argv[2]) throw new Error('사용법: node check-generation-request.mjs <request.json>');
     const result = checkGenerationRequest(JSON.parse(await readFile(process.argv[2], 'utf8')));
     process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
-    if (!result.ok) process.exitCode = 2;
+    // 0 = passed, 2 = failed, 3 = model outside the snapshot (no verdict; check it live).
+    if (result.ok === false) process.exitCode = 2;
+    else if (result.ok === null) process.exitCode = 3;
   } catch (error) { process.stderr.write(`${error.message}\n`); process.exitCode = 2; }
 }

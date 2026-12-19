@@ -46,13 +46,14 @@ test("new shared instruction paths resolve and stay inside the packaged skills",
   }
 });
 
-test("task-fit alternates keep default identity, input fidelity and scoped paid approval", async () => {
+test("task-fit selection keeps honest model identity, input fidelity and paid approval", async () => {
   const [runtime, router] = await Promise.all([
     read(`${shared}image-generation-runtime.md`), read(`${shared}latest-model-routing.md`),
   ]);
-  assert.match(runtime, /user approves that scoped alternate in the existing direction\/copy\/cost confirmation card/);
-  assert.match(runtime, /If the trade-off is uncertain, keep GPT Image 2\.6/);
-  assert.match(runtime, /Obtain the user's approval before a paid alternate call/);
+  assert.match(runtime, /using the existing confirmation card rather than adding a model-selection gate/);
+  assert.match(runtime, /When nothing in the job separates them, use the route the host itself recommends for that use/);
+  assert.match(runtime, /Obtain the user's approval before a paid call on the alternate/);
+  assert.match(runtime, /Do not drop an input to make a model fit/);
   assert.match(router, /do not drop an input to make a model fit/);
   assert.match(router, /Do not use an opaque `image_auto` route/);
   assert.match(router, /Do not run a paid comparison merely to select a model/);

@@ -36,7 +36,7 @@ test("live instructions and docs never name GPT Image 2 as the still-image model
       }
     }
   }
-  assert.deepEqual(stale, [], "GPT Image 2.6 (gpt_image_2_6) is the only default still-image model");
+  assert.deepEqual(stale, [], "a still-image model is named with its version, such as GPT Image 2.6 (gpt_image_2_6)");
 });
 
 test("the legacy shim loads the shared table covering every current non-industry skill", async () => {

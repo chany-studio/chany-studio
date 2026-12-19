@@ -2,7 +2,7 @@
 
 Apply this contract to Higgsfield and any other connected media service that can consume credits or create a paid job. The live tool schema and catalog are authoritative; website pages, remembered model names, examples, and this repository are not runtime capability guarantees.
 
-For generative still-image creation or editing, apply [image-generation-runtime.md](image-generation-runtime.md) first. GPT Image 2.6 (`gpt_image_2_6`) is the repository-level requested default for those operations. That policy does not prove runtime availability and does not apply to video, audio, or clip assembly. If the live tool cannot resolve the default, stop before generation or obtain approval for the smallest scoped override defined there.
+For generative still-image creation or editing, apply [image-generation-runtime.md](image-generation-runtime.md) first. It sets no fixed default: the model is selected per asset from the live catalog. A selection does not prove runtime availability, and that contract does not apply to video, audio, or clip assembly. If the live tool cannot resolve the selected model, stop before generation or obtain approval for the change defined there.
 
 ## Resolve the live operation
 
@@ -18,7 +18,7 @@ For a web-media import operation, distinguish an actual HTTPS media-file respons
 
 For the narrowly scoped analysis of public Instagram references already requested by the user, apply [watch-before-recommending](instagram-video-verification.md) instead of asking again for upload approval: explain the destination once and reuse the public-analysis authorization. This exception covers a connector-returned actual video for analysis only, not private assets, new sensitive permissions, paid generation, editing or publication. Current type/size limits and any unapproved analysis charges still apply.
 
-Except for the deliberate `gpt_image_2_6` still-image default defined in the shared image contract, and the deliberate ad-quality settings in [product-insertion.md](product-insertion.md) §5 (requested explicitly, shown as the studio's choice, and reported next to any value the server changed), do not hardcode or silently substitute model identifiers, templates, aspect ratios, durations, counts, option values, or prices. A server-selected default must be reported as a resolved value, not represented as the user's original choice or as GPT Image 2.6 without evidence.
+Except for a model selected and disclosed under the shared image contract or the live model routing, and the deliberate ad-quality settings in [product-insertion.md](product-insertion.md) §5 (requested explicitly, shown as the studio's choice, and reported next to any value the server changed), do not hardcode or silently substitute model identifiers, templates, aspect ratios, durations, counts, option values, or prices. A server-selected default must be reported as a resolved value, not represented as the user's original choice or under a model name without evidence.
 
 ## Cost preflight and approval
 

@@ -20,7 +20,7 @@ Claude와 ChatGPT Work/Codex에서 함께 쓰는 광고 프로젝트 지침을 �
 
 ## 2축 스킬 구조
 
-2.8.0 추가: Higgsfield 광고 모션 디자인, Genjutsu 영상 부분 수정, GPT Image 2.5 Flare·Sunburst 지원. 현재 이미지 기본값은 GPT Image 2.5입니다. [사용법과 예시](../../docs/HIGGSFIELD-UPDATES.md).
+2.8.0 추가: Higgsfield 광고 모션 디자인, Genjutsu 영상 부분 수정, GPT Image 2.5 Flare·Sunburst 지원. 2.24.0부터 고정된 이미지 기본 모델은 없습니다. [사용법과 예시](../../docs/HIGGSFIELD-UPDATES.md).
 
 
 2.6.0은 구매 동기 분석과 Meta 광고 벤치마킹을 영상·단일 이미지·캐러셀 제작에 연결합니다. 전체 광고 본문·제목·CTA와 연결 목적지 검수도 포함합니다. [사용법과 프롬프트 예시](../../docs/PERFORMANCE-ADS.md).
@@ -65,6 +65,7 @@ ChatGPT Work에서는 `@스킬명`, Codex에서는 `$스킬명`으로 명시 호
 | ChatGPT `@chany-commercial-photo-reference` · Codex `$chany-commercial-photo-reference` | Production Paradise 전문 광고·라이프스타일 사진 레퍼런스 |
 | ChatGPT `@chany-award-ad-reference` · Codex `$chany-award-ad-reference` | Ads of the World 광고 사례·캠페인 벤치마크 |
 | ChatGPT `@chany-creative-direction` · Codex `$chany-creative-direction` | 초보자 요청을 세 가지 브랜드 콘셉트, 추천 방향과 전문가 제작 프롬프트로 전환 |
+| ChatGPT `@chany-model-prompting` · Codex `$chany-model-prompting` | 정해진 모델에 맞춘 프롬프트와 설정, 결과에서 확인할 점(미드저니 V9, Muse 2). 모델 선택과 유료 실행은 하지 않음 |
 | ChatGPT `@chany-video-reference-ingest` · Codex `$chany-video-reference-ingest` | YouTube·Instagram 등 영상 페이지를 사용자 허가 브라우저 캡처나 첨부 파일로 분석 준비 |
 | ChatGPT `@chany-viral-product-remake` · Codex `$chany-viral-product-remake` | 릴스·쇼츠 링크와 내 제품으로 원본형 새 영상을 만들거나, 권리가 있는 원본의 제품만 교체 |
 | ChatGPT `@chany-campaign-visual` · Codex `$chany-campaign-visual` | 연출컷과 마스터 키비주얼 |
@@ -165,15 +166,15 @@ Codex: $chany-publication-review로 최종 광고의 정확한 카피·오퍼·�
 - 영상 레퍼런스에서는 훅·비트 길이·공개 순서·카메라와 사운드 기능만 새 제품에 맞게 재설계합니다. 원 영상의 인물·제품·카피·음악·브랜드·고유 시퀀스나 캡처 픽셀은 새 광고 자산으로 재사용하지 않습니다.
 - 짧은 제품 릴스·쇼츠는 `chany-viral-product-remake` 하나로 시작합니다. 타사 링크는 훅·재질 은유·전개·카메라·사운드 기능만 가져와 내 제품에 맞는 새 장면으로 만들고, 실제 제품 교체는 수정 권리와 사용 가능한 원본 영상이 확인된 경우에만 진행합니다.
 
-## 이미지 생성 기본 모델과 Higgsfield 경계
+## 이미지·영상 모델 선택과 Higgsfield 경계
 
-생성형 정적 이미지와 부분 편집은 **GPT Image 2.6**(`gpt_image_2_6`)가 기본입니다. 호출 전 실제 선택 가능 여부를 확인하고, 확인되지 않은 공급자 기본값을 GPT Image 2.6라고 부르지 않습니다. 사용자 지정·승인된 프로젝트 정책·필수 기능 부재 또는 구체적인 작업 적합성에 따라 대체 모델을 제안할 수 있습니다. 이유·적용 범위·입력·비용을 기존 확인 카드에서 승인받은 뒤 사용하며, 불확실하면 기본값을 유지합니다. 변경된 모델·공급자는 해당 견적과 승인을 새로 받아야 합니다. 영상·음성·일반 편집·클립 조립에는 이 기본값을 강제하지 않습니다.
+2.24.0부터 생성형 정적 이미지와 부분 편집에는 고정된 기본 모델이 없습니다. 작업마다 필요한 조건에 맞춰 현재 연결에서 쓸 수 있는 모델을 고르고, 직접 지정한 모델(예: GPT Image 2.6, `gpt_image_2_6`)과 이미 승인된 결과물이 있는 묶음의 모델은 그대로 둡니다. 모델 선택을 도구에 맡긴 경우에는 실제로 실행된 모델을 결과에서 확인하며, 확인되지 않은 모델 이름을 붙이지 않습니다. 고른 모델·이유·적용 범위·입력·비용은 기존 확인 카드에서 승인받은 뒤 사용합니다. 모델이나 공급자를 바꾸면 해당 견적과 승인을 새로 받아야 합니다. 영상도 컷마다 같은 방식으로 고르며, 음성·일반 편집·클립 조립은 대상이 아닙니다.
 
 유료 생성 전에는 연결된 도구의 **현재 스키마와 라이브 카탈로그**를 확인합니다. 무료 견적이 있으면 확인하고, 목적·방향·문구·입력 전송·실제 모델과 비용을 한 카드에 보여줍니다. 정확한 프롬프트·옵션·수량·한도는 내부 기록에 묶고 전문 프롬프트는 요청할 때만 공개합니다. 기억 속 모델명이나 이전 가격표를 현재 사실처럼 사용하지 않습니다.
 
 시간 초과, 연결 끊김 또는 결제·생성 여부가 불명확한 결과는 그대로 다시 제출하지 않고 원래 작업 영수증, 상태 또는 기록을 먼저 확인합니다. 프롬프트 의미, 입력 또는 역할, 모델·워크플로, 유료 옵션, 수량, 길이, 비율, 언어가 바뀌면 새 사전검토와 승인을 받아야 합니다.
 
-- 연결된 Higgsfield MCP에서는 현재 스키마가 노출하는 GPT Image 2.6 정적 이미지·영상·편집·오디오 등을 승인된 범위에서 실행합니다. 다른 모델은 위의 범위별 추천·승인 정책을 따릅니다.
+- 연결된 Higgsfield MCP에서는 현재 스키마가 노출하는 정적 이미지·영상·편집·오디오 등을 승인된 범위에서 실행합니다. 어떤 모델을 쓸지는 위의 작업별 선택·승인 기준을 따릅니다.
 - 새 Marketing Studio의 템플릿 방식은 현재 Higgsfield 웹에서 완료해야 합니다.
 - 기능이 도구에 노출되지 않았으면 사전 기획과 정확한 화면 안내까지만 제공하며 실행 완료로 표현하지 않습니다.
 - MCP와 자동화 채널의 생성은 일반 크레딧을 사용할 수 있으므로 다단계 작업 전에 범위를 확인합니다.

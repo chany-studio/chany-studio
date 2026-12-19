@@ -23,12 +23,12 @@ with ZipFile(sys.argv[1]) as z:
  assert m['requires_local_executor'] is False
  assert 'mcpServers' not in m and 'apps' not in m and 'hooks' not in m
  assert all('/.mcp.json' not in n and '/.app.json' not in n and '/hooks/' not in n for n in names)
- assert sum(n.endswith('/SKILL.md') for n in names)==44
+ assert sum(n.endswith('/SKILL.md') for n in names)==45
  for n in names:
   if '/skills/' in n:
    assert z.read(n)==(Path('plugins')/n).read_bytes(), n
  assert original['mcpServers']=='./.mcp.json'
- print('44 shared skills unchanged; cloud manifest separated; desktop configuration retained.')
+ print('45 shared skills unchanged; cloud manifest separated; desktop configuration retained.')
 `, archive], { encoding: 'utf8' });
   assert.equal(inspect.status, 0, inspect.stderr);
   const repeat = spawnSync('python3', ['scripts/package-chatgpt-work.py', archive], { encoding: 'utf8' });

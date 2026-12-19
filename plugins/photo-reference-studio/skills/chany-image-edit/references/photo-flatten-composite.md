@@ -52,7 +52,7 @@ Sizing: two objects standing on the same floor have a pixels-per-metre ratio equ
 
 ## Using the image model
 
-- Resolve the model through the shared image model default and name the model explicitly in the request.
+- Select the model under the shared image model selection contract and name the model explicitly in the request.
 - **Background:** give the gray canvas as the only reference. In the field job, four requests that also carried a mask or an extra location photo all failed; the two requests without a mask succeeded and left the objects exactly in place. Treat this as one job's observation and re-test on the current model.
 - **Background prompt skeleton:** replace the gray background with the interior of the named place; eye-level frontal view, level camera, one-point perspective; every vertical line vertical, ceiling beams and pipes parallel to the frame; no keystone, tilt, or lens distortion; describe the place; keep the objects' position, size, and labels unchanged and add only a soft contact shadow under the wheels and bases; describe the light.
 - **A masked partial edit barely changes lighting.** The mean difference stayed at 2 to 3. Have the model draw the whole scene, then move only the broad brightness with `paste_back.py`.

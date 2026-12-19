@@ -23,7 +23,7 @@ Read the [edit precision standard](references/edit-precision-standard.md) before
 
 Read the surgical-edit section of the shared [creative-direction system](../chany-studio/references/creative-direction-system.md). State the exact target, one requested change, and the repeated preserve list on every correction; never use a broad style refresh to disguise a local edit.
 
-Before a generative still-image edit, read and follow the shared [image model default](../chany-studio/references/image-generation-runtime.md). Use GPT Image 2.6 (`gpt_image_2_6`) unless a scoped override meets that contract. Execute and resume generated edits through `chany-media-production-loop`, which owns the stable job record, paid preflight, inline inspection, and bounded correction; keep this skill as the edit owner.
+Before a generative still-image edit, read and follow the shared [image model selection](../chany-studio/references/image-generation-runtime.md). Choose the model for this asset under that contract; there is no fixed default. Execute and resume generated edits through `chany-media-production-loop`, which owns the stable job record, paid preflight, inline inspection, and bounded correction; keep this skill as the edit owner.
 
 
 For an explicit product/service replacement in a chosen reference layout, follow [reference insertion](../chany-studio/references/reference-insertion.md) before applying a new-scene default. Keep this skill as owner when its deliverable fits.

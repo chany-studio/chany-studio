@@ -193,10 +193,10 @@ test('conti checker passes the bundled template and rejects a crossed axis', asy
   }
 });
 
-test('2.23.0 keeps the skill count and publishes one version everywhere', async () => {
+test('the skill count and one version are published everywhere', async () => {
   const entries = await readdir(skills, {withFileTypes: true});
   const count = entries.filter(entry => entry.isDirectory() && existsSync(join(skills, entry.name, 'SKILL.md'))).length;
-  assert.equal(count, 44);
+  assert.equal(count, 45);
 
   const [claude, codex, changelog, drama] = await Promise.all([
     readFile(join(root, '.claude-plugin/plugin.json'), 'utf8').then(JSON.parse),
@@ -204,8 +204,9 @@ test('2.23.0 keeps the skill count and publishes one version everywhere', async 
     readFile(join(root, '../../CHANGELOG.md'), 'utf8'),
     readFile(join(skills, 'ai-drama-production/SKILL.md'), 'utf8'),
   ]);
-  assert.equal(claude.version, '2.23.0');
+  assert.equal(claude.version, '2.24.0');
   assert.equal(codex.version.split('+')[0], claude.version);
+  assert.match(changelog, /^## 2\.24\.0 — /m);
   assert.match(changelog, /^## 2\.23\.0 — /m);
   assert.match(drama, /^  version: "2\.3\.0"$/m);
 });

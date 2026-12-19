@@ -32,7 +32,7 @@ test("dedicated current-Higgsfield workflows are discoverable and beginner-safe"
   }
 });
 
-test("live model routing covers the updated and legacy task families without replacing GPT Image 2.6", async () => {
+test("live model routing covers the updated and legacy task families without fixing a default model", async () => {
   const [routing, apiBoundary, adCreative, detailPage] = await Promise.all([
     readPlugin("skills/chany-studio/references/latest-model-routing.md"),
     readPlugin("skills/chany-studio/references/higgsfield-api-boundary.md"),
@@ -48,7 +48,8 @@ test("live model routing covers the updated and legacy task families without rep
     assert.ok(routing.includes(id), `latest model routing missing ${id}`);
   }
   assert.match(routing, /inspect[^.]+current model\/tool contract[^.]+cost[^.]+availability/i);
-  assert.match(routing, /GPT Image 2\.6 remains the default/);
+  assert.match(routing, /there is no fixed default model for stills or for video/);
+  assert.doesNotMatch(routing, /GPT Image 2\.6 remains the default/);
   assert.match(routing, /no reference images[\s\S]+do not use for source-faithful product insertion/i);
   assert.match(adCreative, /OpenAI Hazel/);
   assert.match(detailPage, /Recraft V4\.1/);
@@ -66,7 +67,7 @@ test("2.14 manifests and public guides publish the current production families",
     readFile(join(repoRoot, "docs", "HIGGSFIELD-UPDATES.md"), "utf8"),
   ]);
 
-  assert.equal(claude.version, "2.23.0");
+  assert.equal(claude.version, "2.24.0");
   assert.equal(codex.version.split("+")[0], claude.version);
   for (const keyword of ["ad-variants", "shortform-recut", "product-3d"]) {
     assert.ok(claude.keywords.includes(keyword));

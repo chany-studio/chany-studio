@@ -22,7 +22,7 @@
 
 2.21.0: 일반 레퍼런스는 **Behance 6장을 대화에 표시**합니다. 동일 카테고리 재검색·후보 교체는 추가 허락 없이 자동 진행하고, 레퍼런스 선택과 생성 조건은 한 번에 확인합니다. [사용 예시](REFERENCE-RECOVERY.md).
 
-2.8.0 추가: **Higgsfield 광고 모션 디자인·Genjutsu 영상 부분 수정·GPT Image 2.5 지원**. 현재 이미지 기본값은 GPT Image 2.5이며 실제 연결을 확인한 기능만 실행합니다. [사용법과 예시](HIGGSFIELD-UPDATES.md).
+2.8.0 추가: **Higgsfield 광고 모션 디자인·Genjutsu 영상 부분 수정·GPT Image 2.5 지원**. 당시 이미지 기본값은 GPT Image 2.5였고(2.24.0부터 고정 기본값 없음), 실제 연결을 확인한 기능만 실행합니다. [사용법과 예시](HIGGSFIELD-UPDATES.md).
 
 
 2.6.0 추가: **JTBD → Meta 광고 분석 → 구매 전환 영상·단일 이미지·캐러셀 → 전체 광고 카피·CTA 검수**. Claude와 ChatGPT Work/Codex에서 공통으로 사용하며 MoAI는 선택형 전문 확장입니다. [사용법·복습용 프롬프트](PERFORMANCE-ADS.md)를 확인하세요.
