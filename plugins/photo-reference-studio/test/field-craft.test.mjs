@@ -204,11 +204,11 @@ test('the skill count and one version are published everywhere', async () => {
     readFile(join(root, '../../CHANGELOG.md'), 'utf8'),
     readFile(join(skills, 'ai-drama-production/SKILL.md'), 'utf8'),
   ]);
-  assert.equal(claude.version, '2.24.0');
+  assert.equal(claude.version, '2.25.0');
   assert.equal(codex.version.split('+')[0], claude.version);
-  assert.match(changelog, /^## 2\.24\.0 — /m);
+  assert.match(changelog, /^## 2\.25\.0 — /m);
   assert.match(changelog, /^## 2\.23\.0 — /m);
-  assert.match(drama, /^  version: "2\.3\.0"$/m);
+  assert.match(drama, /^  version: "2\.4\.0"$/m);
 });
 
 test('paste_back refuses to save when the image model moved the objects', async t => {

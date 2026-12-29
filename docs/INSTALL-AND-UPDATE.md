@@ -1,5 +1,7 @@
 # Chany's Studio 설치 및 업데이트
 
+**2.25.0:** 드라마 대본 스킬에 이야기 뼈대 점검을 더했습니다. 대본을 쓰기 전에 주인공과 대표 시청자의 욕망·두려움·장애물을 적고, 다섯 박자로 흐름을 확인하며, 장면마다 시청자의 눈으로 읽습니다. 썸네일과 제목의 역할을 나누는 기준도 넣었습니다.
+
 **2.24.0:** 이미지와 영상 모델의 고정 기본값을 없앴습니다. 작업마다 필요한 조건(제품 원본 유지, 부분 수정, 글자, 인물, 벡터, 길이와 소리 등)을 먼저 정리하고, 그때 연결된 도구가 제공하는 모델 가운데 맞는 것을 골라 이유와 함께 확인 카드에 보여줍니다. 직접 정한 모델과, 이미 승인된 결과물이 있는 묶음(카드 시리즈나 한 페이지처럼 함께 쓰는 것)의 모델은 그대로 둡니다. 정해진 모델에 맞춰 프롬프트를 쓰는 새 스킬 `chany-model-prompting`을 추가했고, 미드저니 V9와 Meta Muse 2(영상·이미지) 안내가 들어 있습니다. 스킬 수는 45개입니다.
 
 **2.23.0:** 영상 제작 현장에서 다듬은 기준을 드라마·캠페인 영상·이미지 수정 스킬에 더했습니다. 유료 생성 전에 콘티의 축·시선·샷 크기를 자동으로 검사하고 블렌더로 구도를 미리 보는 도구, 연기 지시와 컷 사이 일관성을 맞추는 문서, 실제 제작에서 지적받고 고친 규칙 모음, 미드저니 영상 지침이 들어갑니다. 레퍼런스 영상의 호흡과 샷 흐름을 따라 만드는 제작 순서, 수정 회차마다 쓰는 대조·검수 기준과 편집 검사 도구, 글자가 있는 사진을 왜곡 없이 합성하는 방법도 추가했습니다. 스킬 수는 44개 그대로입니다.
@@ -32,7 +34,7 @@ chany-studio/chany-studio
 
 1. [공식 사이트의 설치·시작하기](https://chany-studio.chanjunpark.chatgpt.site/#start)에서 **ChatGPT Work → Work용 플러그인 내려받기**를 누릅니다. 개발자는 이 저장소에서 `python3 scripts/package-chatgpt-work.py /tmp/chany-studio-work.zip`으로 같은 패키지를 만들 수 있습니다. 이미 같은 파일이 있으면 다른 이름을 지정합니다.
 2. ChatGPT의 **플러그인 → 추가 → 플러그인 압축 파일 업로드**에서 파일을 선택합니다.
-3. **Chany's Studio → 플러그인 설치**를 누릅니다. 2.24.0·스킬 45개를 확인합니다. ‘데스크톱 앱에서 열기’만 보이면 Work 호환 패키지가 아닙니다.
+3. **Chany's Studio → 플러그인 설치**를 누릅니다. 2.25.0·스킬 45개를 확인합니다. ‘데스크톱 앱에서 열기’만 보이면 Work 호환 패키지가 아닙니다.
 4. 인스타 지표 검색에는 별도로 **추가 → 사용자 지정 MCP 서버 추가**에서 이름 `Apify`, 서버 URL `https://mcp.apify.com`, 인증 `OAuth`를 선택하고 본인의 Apify 계정 연결을 승인합니다. 비밀키를 대화나 ZIP에 넣지 않습니다. 기존 Work 연결이 있으면 재사용합니다.
 5. 새 **Work** 대화에서 제품 설명과 “이 제품에 맞는 인스타 릴스 3개 찾아줘”라고 요청합니다. 도구 이름을 말할 필요는 없습니다. 비용 한도가 없으면 제시된 검색 범위·예상 비용을 확인한 뒤 한도를 승인합니다.
 
@@ -114,7 +116,7 @@ Apify 공식 플러그인을 설치하고 계정을 연결하면 키워드 검�
 
 - 표시 이름: `Chany's Studio`
 - 내부 식별자: `photo-reference-studio`
-- 버전: `2.24.0`
+- 버전: `2.25.0`
 - 대표 Skill: `chany-studio`
 - 프로젝트 Skill: `chany-project`
 - 전문 Skill: 마케팅 브리프, JTBD 고객 분석(`chany-jtbd-persona`), Meta 광고 리서치(`chany-meta-ad-research`), 레퍼런스 보드(사이트 미지정 시 Behance 6장, 특정 사이트 지정 시 기본 6장, 또는 요청 수량), 전문 크리에이티브 디렉션(`chany-creative-direction`), 모델별 프롬프트(`chany-model-prompting`), 브라우저 캡처 영상 레퍼런스 준비(`chany-video-reference-ingest`), 제품 에셋, 키비주얼, 상세페이지, 광고, 편집, 패션, 콘셉트형 캠페인 영상(`chany-campaign-video`), 광고 모션 디자인(`chany-motion-design`), 미디어 생성 실행·재개(`chany-media-production-loop`), 영상 조립·컷 교체(`chany-video-assembly`), 환경 점검(`chany-preflight`), 게시 전 검수(`chany-publication-review`)
@@ -201,7 +203,7 @@ Claude Cowork에서는 빠진 캠페인 정보가 **Ask your question** 카드�
 
 1. **Customize → Plugins**를 엽니다.
 2. `photo-reference-studio` 마켓플레이스에서 **Update**를 누릅니다.
-3. 버전 `2.24.0`, `chany-project`, `chany-jtbd-persona`, `chany-meta-ad-research`, `chany-creative-direction`, `chany-model-prompting`, `chany-campaign-video`, `chany-viral-product-remake`, `chany-ad-variants`, `chany-shortform-recut`, `chany-product-3d`, `chany-media-production-loop`, 공통 제작 스킬과 11개 업종 스킬 목록을 확인합니다.
+3. 버전 `2.25.0`, `chany-project`, `chany-jtbd-persona`, `chany-meta-ad-research`, `chany-creative-direction`, `chany-model-prompting`, `chany-campaign-video`, `chany-viral-product-remake`, `chany-ad-variants`, `chany-shortform-recut`, `chany-product-3d`, `chany-media-production-loop`, 공통 제작 스킬과 11개 업종 스킬 목록을 확인합니다.
 4. 새 Cowork 작업을 시작합니다.
 
 ### Claude Code
@@ -218,7 +220,7 @@ Claude Cowork에서는 빠진 캠페인 정보가 **Ask your question** 카드�
 
 ## 업데이트가 반영되지 않을 때
 
-- 설치 상세의 버전이 `2.24.0`인지 확인합니다.
+- 설치 상세의 버전이 `2.25.0`인지 확인합니다.
 - Refresh 또는 Update 뒤 반드시 새 대화나 새 작업을 시작합니다.
 - Claude Code에서는 `/plugin`의 Errors 탭을 확인합니다.
 - Claude Cowork에서 레퍼런스 이미지가 안 보이면 Node.js 18 이상과 `reference-preview` 연결을 확인합니다. Node.js 설치 방법은 [문제 해결의 Node.js 안내](TROUBLESHOOTING.md#nodejs가-필요하다고-나와요-claude-cowork-이미지-미리보기)를 보세요.

@@ -224,7 +224,7 @@ test("Claude loads the one-tool reference preview before Pinterest discovery", a
   }
 });
 
-test("public docs and manifests publish 2.24.0 without a fixed default", async () => {
+test("public docs and manifests publish 2.25.0 without a fixed default", async () => {
   const guides = [
     "README.md",
     "plugins/photo-reference-studio/README.md",
@@ -257,8 +257,8 @@ test("public docs and manifests publish 2.24.0 without a fixed default", async (
     readPluginFile(".claude-plugin/plugin.json").then(JSON.parse),
     readPluginFile(".codex-plugin/plugin.json").then(JSON.parse),
   ]);
-  assert.equal(claude.version, "2.24.0");
-  assert.match(codex.version, /^2\.24\.0(?:\+codex\.)?/);
+  assert.equal(claude.version, "2.25.0");
+  assert.match(codex.version, /^2\.25\.0(?:\+codex\.)?/);
   for (const keyword of ["model-selection", "midjourney-v9", "muse-2", "model-prompting"]) {
     assert.ok(claude.keywords.includes(keyword), `Claude manifest keyword ${keyword}`);
   }

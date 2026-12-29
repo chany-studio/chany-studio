@@ -305,14 +305,14 @@ test("marketing brief reviews observed performance without inventing causality",
   assert.match(schema, /^\s+next_single_variable:/m);
 });
 
-test("both manifests publish the 2.24.0 current-Higgsfield release", async () => {
+test("both manifests publish the 2.25.0 current-Higgsfield release", async () => {
   const [claude, codex] = await Promise.all([
     readPluginFile(".claude-plugin/plugin.json").then(JSON.parse),
     readPluginFile(".codex-plugin/plugin.json").then(JSON.parse),
   ]);
 
-  assert.equal(claude.version, "2.24.0");
-  assert.match(codex.version, /^2\.24\.0(?:\+codex\.[a-z0-9.-]+)?$/i);
+  assert.equal(claude.version, "2.25.0");
+  assert.match(codex.version, /^2\.25\.0(?:\+codex\.[a-z0-9.-]+)?$/i);
   assert.ok(codex.interface.capabilities.includes("Per-asset image and video model selection from the live catalog with no fixed default"));
   assert.ok(codex.interface.capabilities.includes("Native Claude question-card interview and Chany-file approval"));
   assert.ok(codex.interface.capabilities.includes("Automatic Behance product-photo reference boards, explicit Pinterest and specialist source lanes with in-chat previews"));
